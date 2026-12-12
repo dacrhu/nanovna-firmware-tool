@@ -168,7 +168,7 @@ def dfu_probe(log):
         hint = ""
         if sys.platform == "win32":
             hint = " On Windows the WinUSB driver is also required (Zadig, see README)."
-        elif "Cannot open" in text:
+        elif f"Cannot open DFU device {DFU_ID}" in text:
             hint = " The device is visible but cannot be opened (permissions, see README)."
         raise ToolError("No STM32 DFU device found. Put it into DFU mode." + hint)
     if len(devices) > 1:
