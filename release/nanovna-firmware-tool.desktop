@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NanoVNA Firmware Tool
+Comment=Flash and back up NanoVNA firmware
+Exec=nanovna-firmware-tool
+Icon=nanovna-firmware-tool
+Categories=Utility;
+Terminal=false
