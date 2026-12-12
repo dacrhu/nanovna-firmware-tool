@@ -9,7 +9,9 @@
 A small desktop program for flashing and backing up NanoVNA firmware on Linux,
 macOS and Windows.
 
-![NanoVNA firmware tool window](assets/nanovnaft.png)
+<p align="center">
+  <img src="assets/nanovnaft.png" alt="NanoVNA firmware tool window">
+</p>
 
 | Model | Flash | Backup | Method |
 |---|---|---|---|
