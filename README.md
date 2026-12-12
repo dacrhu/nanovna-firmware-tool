@@ -1,7 +1,15 @@
 # nanovna-firmware-tool
 
+> [!CAUTION]
+> **Use at your own risk.** Flashing firmware can leave your device unusable.
+> This software comes with no warranty of any kind, and the authors are not
+> liable for any damage or data loss. It has not yet been tested on real NanoVNA
+> hardware.
+
 A small desktop program for flashing and backing up NanoVNA firmware on Linux,
 macOS and Windows.
+
+![NanoVNA firmware tool window](assets/nanovnaft.png)
 
 | Model | Flash | Backup | Method |
 |---|---|---|---|
