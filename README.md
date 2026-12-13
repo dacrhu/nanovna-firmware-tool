@@ -49,6 +49,80 @@ the WinUSB driver.
 `x86_64` for Intel). The app is not notarized, so macOS blocks the first start:
 allow it under System Settings → Privacy & Security → "Open Anyway".
 
+## Step by step
+
+Before you start:
+
+- Charge the device, and use a USB cable that carries data, not a charge-only one.
+- Get a firmware file made for your exact model, for example from
+  [DiSlord's releases](https://github.com/DiSlord/NanoVNA-D/releases) (H / H4) or
+  [NanoRFE](https://nanorfe.com/nanovna-firmware.html) (V2 series).
+- Start the program (see [Download](#download)) and pick your device in the
+  **Model** list. The text under the list reminds you how to enter update mode.
+- Do not unplug or switch off the device while the progress bar is moving.
+
+### NanoVNA-H / H4
+
+1. Plug the VNA into the computer's USB port and switch it on.
+2. Enter DFU mode, either way:
+   - **From the program:** press **Refresh**, choose the NanoVNA's port in
+     **Serial port** (`/dev/ttyACM…` on Linux, `/dev/cu.usbmodem…` on macOS,
+     `COM…` on Windows), then press **Enter DFU mode**.
+   - **By hand:** switch the VNA off, hold the jog switch pushed in, and switch
+     it on. Older hardware needs the BOOT0 jumper shorted instead.
+3. Press **Check connection**. The log should show `DFU device: …` and the flash
+   size (128 KiB or 256 KiB). On Windows this needs the WinUSB driver, see
+   [Download](#download).
+4. **Back up first:** press **Back up...**, choose where to save, and wait for
+   `Backup done`. Keep both the `.bin` and the `.json` file.
+5. Next to **Firmware**, press **Browse** and choose the new `.bin` or `.dfu` file.
+6. Press **Flash**, read the question, and press **OK**.
+7. Wait for `Flashing done`. The VNA restarts by itself; if it does not, switch
+   it off and on (and remove the BOOT0 jumper if you used it).
+8. Check the firmware version on the VNA, and calibrate it again if needed.
+
+To go back to the old firmware, repeat steps 2–3, then choose your backup `.bin`
+file in step 5 and flash it.
+
+### NanoVNA V2 / V2 Plus / Plus4, LiteVNA
+
+These cannot be backed up, so keep the vendor's file of your current firmware.
+
+1. Plug the VNA into the computer's USB port and switch it off.
+2. Enter bootloader mode:
+   - **V2 series:** hold the left button while switching it on. The screen stays
+     white.
+   - **LiteVNA:** hold the jog switch pushed in while switching it on. The screen
+     stays black.
+3. Press **Refresh** and choose the VNA's port in **Serial port**.
+4. Press **Check connection**. The log should show `Bootloader mode OK`.
+5. Next to **Firmware**, press **Browse** and choose the `.bin` file.
+6. Press **Flash**, read the question, and press **OK**.
+7. Wait for `Flashing done`. The VNA reboots into the new firmware.
+8. Calibrate it again if needed.
+
+### NanoVNA-F / F V2
+
+These cannot be backed up either.
+
+1. Plug the VNA into the computer's USB port and switch it off.
+2. Hold the middle button while switching it on. A USB drive appears on the
+   computer; open it in your file manager if it is not mounted automatically.
+3. Press **Refresh** and choose that drive in **Drive**.
+4. Next to **Firmware**, press **Browse** and choose the `.bin` file. It is
+   copied as `update.bin`. Fill in **update.all** only if the vendor's update
+   instructions ask for it.
+5. Press **Flash**, read the question, and press **OK**.
+6. Wait for `Copy done`, then wait another 15 seconds.
+7. Switch the VNA off and on.
+
+### If something goes wrong
+
+- **No port or DFU device shows up:** try another cable or USB port, check that
+  the VNA is in the right mode, and press **Refresh**.
+- **Flashing was interrupted:** enter DFU or bootloader mode again by hand and
+  flash once more.
+
 ## Running from source
 
 Requires Python 3.8+ with Tkinter, pyserial (`requirements.txt`), and `dfu-util`
