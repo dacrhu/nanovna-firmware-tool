@@ -70,6 +70,16 @@ Before you start:
      `COM…` on Windows), then press **Enter DFU mode**.
    - **By hand:** switch the VNA off, hold the jog switch pushed in, and switch
      it on. Older hardware needs the BOOT0 jumper shorted instead.
+
+   > **hugen79 firmware ([NanoVNA-H](https://github.com/hugen79/NanoVNA-H)) on
+   > Windows:** DFU mode entered with the jog switch may not be detected. We
+   > reproduced this several times; Linux was not tested. This worked instead:
+   >
+   > 1. Connect the VNA to the computer over USB.
+   > 2. Choose **DFU** in the VNA's own menu.
+   > 3. Switch the VNA off, **leaving the USB cable plugged in**.
+   > 4. Switch it on again.
+   > 5. Press **Check connection**. Leave **Serial port** empty.
 3. Press **Check connection**. The log should show `DFU device: …` and the flash
    size (128 KiB or 256 KiB). On Windows this needs the WinUSB driver, see
    [Download](#download).
@@ -120,6 +130,8 @@ These cannot be backed up either.
 
 - **No port or DFU device shows up:** try another cable or USB port, check that
   the VNA is in the right mode, and press **Refresh**.
+- **H / H4 with hugen79 firmware is not detected in DFU mode on Windows:** see the
+  note at step 2 of [NanoVNA-H / H4](#nanovna-h--h4).
 - **Flashing was interrupted:** enter DFU or bootloader mode again by hand and
   flash once more.
 
